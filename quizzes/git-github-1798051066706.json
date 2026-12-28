@@ -1,0 +1,112 @@
+{
+  "system": "X-ObraLiter",
+  "title": "Git & GitHub",
+  "description": "Vamos testar seu conhecimento em GIT & GITHUB ?",
+  "questions": [
+    {
+      "question": "Git & GITHUB é a mesma coisa?",
+      "answers": [
+        {
+          "text": "Sim",
+          "correct": false
+        },
+        {
+          "text": "Não",
+          "correct": true
+        },
+        {
+          "text": "Localmente SIM",
+          "correct": false
+        },
+        {
+          "text": "Remotamente SIM",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question": "Git roda o controle de:",
+      "answers": [
+        {
+          "text": "Versão",
+          "correct": true
+        },
+        {
+          "text": "Conversão",
+          "correct": false
+        },
+        {
+          "text": "Diversão",
+          "correct": false
+        },
+        {
+          "text": "Biversão",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question": "A melhor definição para GitHub é:",
+      "answers": [
+        {
+          "text": "caixa de e-mail",
+          "correct": false
+        },
+        {
+          "text": "local para hospedar site",
+          "correct": false
+        },
+        {
+          "text": "quebra-cabeça tridimensional",
+          "correct": false
+        },
+        {
+          "text": "a casa na nuvem para hospedar, revisar e colaborar.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question": "A mascote Octocat: o ícone oficial do GitHub mistura 2 animais, são eles:",
+      "answers": [
+        {
+          "text": "Hipopótamo e girafa",
+          "correct": false
+        },
+        {
+          "text": "Elefante e jacare",
+          "correct": false
+        },
+        {
+          "text": "polvo e gato",
+          "correct": true
+        },
+        {
+          "text": "Cachorro e gato",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question": "O GitHub surgiu em 2008 e, em 2018, foi comprado pela",
+      "answers": [
+        {
+          "text": "Meta",
+          "correct": false
+        },
+        {
+          "text": "Google",
+          "correct": false
+        },
+        {
+          "text": "Microsoft",
+          "correct": true
+        },
+        {
+          "text": "kaspersky",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

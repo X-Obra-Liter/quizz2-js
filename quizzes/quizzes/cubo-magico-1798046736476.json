@@ -1,0 +1,133 @@
+{
+  "system": "X-ObraLiter",
+  "title": "CUBO MÁGICO",
+  "description": "Vamos testar seu conhecimento sobre o cubo mágico?",
+  "questions": [
+    {
+      "question": "O que é  Cubo Mágico \"Cubo de Rubik\" ?",
+      "answers": [
+        {
+          "text": "quebra-cabeça tridimensional",
+          "correct": true
+        },
+        {
+          "text": "Megaminx",
+          "correct": false
+        },
+        {
+          "text": "Pyraminx",
+          "correct": false
+        },
+        {
+          "text": "Skewb",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question": "Em que ANO o cubo mágico foi inventado:",
+      "answers": [
+        {
+          "text": "1874",
+          "correct": false
+        },
+        {
+          "text": "1744",
+          "correct": false
+        },
+        {
+          "text": "1974",
+          "correct": true
+        },
+        {
+          "text": "1944",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question": "O \"Número de Deus\", provaram que um embaralhamento pode ser resolvido em:",
+      "answers": [
+        {
+          "text": "5 Movimentos",
+          "correct": true
+        },
+        {
+          "text": "6 Movimentos",
+          "correct": false
+        },
+        {
+          "text": "7 Movimentos",
+          "correct": false
+        },
+        {
+          "text": "8 Movimentos",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question": "O maior cubo totalmente funcional já construído mede:",
+      "answers": [
+        {
+          "text": "2,20 metros",
+          "correct": false
+        },
+        {
+          "text": "2,02 metros",
+          "correct": true
+        },
+        {
+          "text": "2,22 metros",
+          "correct": false
+        },
+        {
+          "text": "2,21 metros",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question": "O \"Masterpiece Cube\" foi avaliado em:",
+      "answers": [
+        {
+          "text": "US$ 5,2 milhões",
+          "correct": false
+        },
+        {
+          "text": "US$ 1,5 milhões",
+          "correct": false
+        },
+        {
+          "text": "US$ 3,5 milhões",
+          "correct": false
+        },
+        {
+          "text": "US$ 2,5 milhões",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question": "O tempo do RECORD MUNDIAL abaixo de 3 segundos no cubo 3x3 é de:",
+      "answers": [
+        {
+          "text": "2,25 segundos",
+          "correct": false
+        },
+        {
+          "text": "2,15 segundos",
+          "correct": false
+        },
+        {
+          "text": "2,51 segundos",
+          "correct": true
+        },
+        {
+          "text": "2,05 segundos",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

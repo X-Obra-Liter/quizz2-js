@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-ObraLiter</title>
+    <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#inicio">X-ObraLiter</a>
+        <nav class="top-nav" aria-label="Menu principal">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <label class="theme-switch">
+                <input id="themeToggle" class="theme-switch-input visually-hidden" type="checkbox" role="switch">
+                <svg class="theme-switch-icon theme-switch-icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                </svg>
+                <span class="theme-switch-track" aria-hidden="true"></span>
+                <svg class="theme-switch-icon theme-switch-icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.9 13.1A8.5 8.5 0 0 1 10.9 3.1 8.5 8.5 0 1 0 20.9 13.1Z"></path>
+                </svg>
+                <span class="visually-hidden">Modo escuro</span>
+            </label>
+        </nav>
+    </header> 
+
+    <aside class="sidebar">
+        <nav aria-label="Menu lateral">
+            <a href="#listar">LISTAR</a>
+            <a href="#cadastrar">CADASTRAR</a>
+            <a href="#resultados">RESULTADOS</a>
+            <a href="#admin">ADMIN</a>
+        </nav>
+    </aside>
+    <aside class="sidebar sidebar-right" aria-hidden="true"></aside>
+
+    <main class="content">
+        <section id="inicio" class="page-section">
+            <h1>Bem-vindo ao X-ObraLiter</h1>
+            <p>Quizzes e resultados ficam salvos neste navegador. Para compartilhar quizzes pelo GitHub Pages, publique arquivos JSON na pasta quizzes do repositório.</p>
+        </section>
+
+        <section id="cadastrar" class="page-section" hidden>
+            <h1>Cadastrar perguntas</h1>
+            <p>Cadastre pelo menos cinco perguntas, cada uma com quatro respostas e uma correta. Os dados serão salvos neste navegador.</p>
+
+            <form id="quizForm">
+                <div class="quiz-details row g-3">
+                    <label class="question-field form-label col-12" for="quizTimeLimit">
+                        Tempo por pergunta
+                        <select id="quizTimeLimit" class="form-select" name="timeLimitSeconds">
+                            <option value="0">Sem tempo</option>
+                            <option value="10" selected>10 segundos</option>
+                            <option value="15">15 segundos</option>
+                        </select>
+                    </label>
+                    <label class="question-field form-label col-12" for="quizTitle">
+                        Título do quiz
+                        <input id="quizTitle" class="form-control" name="quizTitle" type="text" required placeholder="Digite o título">
+                    </label>
+                    <label class="question-field form-label col-12" for="quizDescription">
+                        Descrição
+                        <textarea id="quizDescription" class="form-control" name="quizDescription" rows="3" required placeholder="Descreva o quiz"></textarea>
+                    </label>
+                </div>
+                <div id="questionList" class="question-list"></div>
+                <div class="form-actions">
+                    <button id="addQuestion" class="button button-secondary btn" type="button">Adicionar pergunta</button>
+                    <button id="saveQuiz" class="button btn" type="submit">Salvar</button>
+                    <button id="cancelEdit" class="button button-secondary btn" type="button" hidden>Cancelar edição</button>
+                </div>
+                <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section id="listar" class="page-section" hidden>
+            <h1>Listar quizzes</h1>
+            <p>Quizzes cadastrados são armazenados neste navegador. Para importar um quiz JSON ou publicá-lo no repositório, use as opções abaixo.</p>
+            <div class="form-actions">
+                <button id="importQuizButton" class="button button-secondary" type="button">Importar JSON</button>
+                <input id="quizImportInput" type="file" accept=".json,application/json" multiple hidden>
+            </div>
+            <p id="shareMessage" class="form-message" role="status" aria-live="polite"></p>
+            <ul id="quizList" class="quiz-list"></ul>
+            <p id="listMessage" class="form-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="admin" class="page-section" hidden>
+            <h1>Revisar quizzes</h1>
+            <div id="adminLoginPanel">
+                <p>Entre como Admin para revisar e controlar a disponibilidade dos quizzes.</p>
+                <form id="adminLoginForm" class="admin-form">
+                    <label class="question-field form-label" for="adminUsername">
+                        Usuário
+                        <input id="adminUsername" class="form-control" name="username" type="text" value="Admin" autocomplete="username" required>
+                    </label>
+                    <label class="question-field form-label" for="adminLoginPassword">
+                        Senha
+                        <input id="adminLoginPassword" class="form-control" name="password" type="password" autocomplete="current-password" required>
+                    </label>
+                    <div class="form-actions">
+                        <button class="button btn" type="submit">Entrar</button>
+                    </div>
+                    <p id="adminLoginMessage" class="form-message" role="alert" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div id="adminManager" hidden>
+                <p class="alert alert-warning admin-warning" role="note">Este acesso é apenas uma barreira local: a senha e os estados ficam neste navegador e podem ser contornados. Para atualizar a lista pública, baixe o manifesto de quizzes ativos e publique-o no repositório. Arquivos JSON já publicados continuam acessíveis por URL; não publique conteúdo ainda não aprovado.</p>
+                <div class="form-actions admin-actions">
+                    <button id="exportActiveManifest" class="button button-secondary btn" type="button">Baixar manifesto de ativos</button>
+                    <button id="changeAdminPassword" class="button button-secondary btn" type="button">Alterar senha</button>
+                    <button id="adminLogout" class="button button-secondary btn" type="button">Sair</button>
+                </div>
+                <ul id="adminQuizList" class="quiz-list"></ul>
+                <p id="adminMessage" class="form-message" role="status" aria-live="polite"></p>
+            </div>
+
+            <div id="adminPasswordModal" class="game-modal" hidden role="dialog" aria-modal="true" aria-labelledby="adminPasswordTitle">
+                <div class="game-modal-card">
+                    <h2 id="adminPasswordTitle">Alterar senha do Admin</h2>
+                    <form id="adminPasswordForm" class="admin-form">
+                        <label class="question-field form-label" for="adminCurrentPassword">
+                            Senha atual
+                            <input id="adminCurrentPassword" class="form-control" name="currentPassword" type="password" autocomplete="current-password" required>
+                        </label>
+                        <label class="question-field form-label" for="adminNewPassword">
+                            Nova senha
+                            <input id="adminNewPassword" class="form-control" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+                        </label>
+                        <label class="question-field form-label" for="adminConfirmPassword">
+                            Confirme a nova senha
+                            <input id="adminConfirmPassword" class="form-control" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+                        </label>
+                        <div class="form-actions">
+                            <button id="cancelAdminPasswordChange" class="button button-secondary btn" type="button">Cancelar</button>
+                            <button class="button btn" type="submit">Salvar senha</button>
+                        </div>
+                        <p id="adminPasswordMessage" class="form-message" role="alert" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="resultados" class="page-section" hidden>
+            <h1>Resultados</h1>
+            <p>Ranking por nota, com empates em ordem alfabética:</p>
+            <ol id="resultsList" class="quiz-list"></ol>
+            <p id="resultsMessage" class="form-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="sobre" class="page-section" hidden>
+            <h1>Sobre</h1>
+            <p>A gamificação compreende a utilização de ferramentas configuradas no formato de jogos, por meio de novas tecnologias com diferentes contextos. Este trabalho consiste no projeto de desenvolvimento de um jogo, que pode ser utilizado no contexto de gamificação dentro das salas de aula. Com as inovações tecnológicas ocupando cada vez mais espaço dentro das propostas de ensino, visando a construção de uma ferramenta de aprendizagem com foco no estudo de obras literárias. Em um cenário educacional são encontradas diversas formas de práticas de gamificação, com a intenção de ajudar a compreensão e possibilitar melhorias favorecendo a aprendizagem.</p>
+        </section>
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>

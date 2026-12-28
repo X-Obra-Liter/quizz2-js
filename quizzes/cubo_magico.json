@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "quizzes": [
+    {
+      "id": "1798033384021-xjj599c28z8",
+      "title": "Cubo Mágico",
+      "description": "Vamos testar seu conhecimento sobre o cubo mágico?",
+      "createdAt": "2026-12-23T13:43:04.021Z",
+      "questions": [
+        {
+          "text": "O que é  Cubo Mágico, \"Cubo de Rubik\" ?",
+          "options": [
+            "quebra-cabeça tridimensional",
+            "Megaminx",
+            "Pyraminx",
+            "Skewb"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "text": "Foi inventado em:",
+          "options": [
+            "1874",
+            "1744",
+            "1974",
+            "1944"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "text": "O \"Número de Deus\", provaram que um embaralhamento pode ser resolvido em 5 movimentos.",
+          "options": [
+            "5 movimentos",
+            "6 movimentos",
+            "7 movimentos",
+            "8 movimentos"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "text": "O maior cubo totalmente funcional já construído mede:",
+          "options": [
+            "2,20 metros",
+            "2,02 metros",
+            "2,22 metros",
+            "2,21 metros"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "text": "O Masterpiece Cube foi avaliado em:",
+          "options": [
+            "US$ 5,2 milhões",
+            "US$ 1,5 milhões",
+            "US$ 3,5 milhões",
+            "US$ 2,5 milhões"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "text": "O tempo do RECORD MUNDIAL abaixo de 3 segundos no cubo 3x3 é de:",
+          "options": [
+            "2,25 segundos",
+            "2,15 segundos",
+            "2,51 segundos",
+            "2,05 segundos"
+          ],
+          "correctIndex": 2
+        }
+      ]
+    }
+  ]
+}
